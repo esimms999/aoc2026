@@ -7,44 +7,41 @@ source(here::here("R.packages.R"))
 
 **Code for Part 1 example:**
 ```{r}
-# Input instructions and create dataframe with direction and amount of spin
-import_instructions <- function(input_file) {
-  data_in <- read_lines(here::here("data", input_file)) |>
-    tibble(value = _)
+
+# Input ID numbers into a tibble
+import_ids <- function(input_file) {
+  read_lines(here::here("data", input_file)) |>
+    tibble(id = _)
+}
+
+# Get count of each ID, sort descending by count, keep the
+# three most common ID's and create a numeric version of the ID's. 
+process_data <- function(data_in) {
   data_in |>
-    mutate(direction = str_sub(value, 1, 1),
-           amount = as.integer(str_sub(value, 2)),
-           shift  = if_else(direction == "L", amount, -amount))
+    count(id, sort = TRUE) |>
+    head(3) |>
+    mutate(id_numeric = as.numeric(id))
 }
 
-# Create dial and set to initial value
-create_dial <- function(start, end, init) {
-  dial <- start:end
-  dial <- shift(dial, n = init, type = "cyclic")
+# Get product of the three largest id numbers
+product <- function(process_data){
+  process_data |>
+    summarise(product = prod(id_numeric)) |>
+    pull(1) |>
+    as.character()
 }
 
-# Step through the instructions and spin the dial as directed.
-# Count the number of times we stop at zero.
-determine_result <- function() {
-  count_zeros <- 0
-  for (i in seq_len(nrow(data_calc))) {
-    dial <- shift(dial, n = data_calc$shift[i], type = "cyclic")
-    if (dial[1] == 0) {count_zeros <- count_zeros + 1}
-  }
-  result <- count_zeros
-}
-
-data_calc <- import_instructions("day01_example.txt")
-dial <- create_dial(0, 99, 50)
-result <- determine_result()
+data_in <- import_ids("day01_example.txt")
+biggest_three_count <- process_data(data_in)
+result <- product(biggest_three_count)
 ```
 
 **Answer for Part 1 example: `{r} result`**
 
-
+<!--
 **Code for Part 1:**
 ```{r}
-data_calc <- import_instructions("day01.txt")
+data_calc <- import_ids("day01.txt")
 dial <- create_dial(0, 99, 50)
 result <- determine_result()
 ```
@@ -106,3 +103,4 @@ result <- determine_result()
 ```
 
 **Answer for Part 2: `{r} "result not displayed"`**
+-->
