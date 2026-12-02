@@ -1,6 +1,76 @@
 ---
 title: "Day02"
 ---
+```{r setup, include=FALSE}
+source(here::here("R.packages.R"))
+```
 
-Placeholder for Day02
+**Code for Part 1 example:**
+```{r}
+# Input instructions 
+import_instructions <- function(input_file) {
+  read_lines(here::here("data", input_file))
+}
+
+# Get count of each ID, sort descending by count, keep the
+# three most common ID's and create a numeric version of the ID's. 
+process_data <- function(data_in) {
+  data_in |>
+    count(id, sort = TRUE) |>
+    head(3) |>
+    mutate(id_numeric = as.numeric(id))
+}
+
+# Get product of the three largest id numbers
+product <- function(process_data){
+  process_data |>
+    summarise(product = prod(id_numeric)) |>
+    pull(1) |>
+    as.character()
+}
+
+data_in <- import_ids("day01_example.txt")
+biggest_three_count <- process_data(data_in)
+result <- product(biggest_three_count)
+```
+
+**Answer for Part 1 example: `{r} result`**
+
+**Code for Part 1:**
+```{r}
+data_in <- import_ids("day01.txt")
+biggest_three_count <- process_data(data_in)
+result <- product(biggest_three_count)
+```
+
+**Answer for Part 1: `{r} "result not displayed"`**
+
+**Code for Part 2 example:**
+
+```{r}
+# Get count of each ID, sort descending by count, keep the
+# three least common ID's and create a numeric version of the ID's. 
+process_data <- function(data_in) {
+  data_in |>
+    count(id, sort = TRUE) |>
+    tail(3) |>
+    mutate(id_numeric = as.numeric(id))
+}
+
+data_in <- import_ids("day01_example.txt")
+smallest_three_count <- process_data(data_in)
+result <- product(smallest_three_count)
+```
+
+**Answer for Part 2 example: `{r} result`**
+ 
+**Code for Part 2:**
+ 
+```{r}
+data_in <- import_ids("day01.txt")
+smallest_three_count <- process_data(data_in)
+result <- product(smallest_three_count)
+```
+
+**Answer for Part 2: `{r} "result not displayed"`**
 
