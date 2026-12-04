@@ -1,6 +1,135 @@
 ---
 title: "Day02"
 ---
+```{r setup, include=FALSE}
+source(here::here("R.packages.R"))
+```
 
-Placeholder for Day02
+**Code for Part 1 example:**
+```{r}
+# Input instructions 
+import_instructions <- function(input_file) {
+  read_lines(here::here("data", input_file))
+}
+
+# Determine instruction length and create roygbv string we will travel through. 
+setup_data <- function(data_in) {
+  instruction_length <<- str_length(data_in)
+  roygbv_string <<- str_c("oygbv", str_dup("roygbv",instruction_length))
+}
+
+# Step through  one character of instructions at a time and travel through roygbv string.
+process_data <- function(){
+  pointer <- 0L
+  for (ch in str_split_1(data_in, "")) {
+    strsub <- str_sub(roygbv_string, pointer+1)
+    pointer <- str_locate(strsub, ch)[, "start"] + pointer
+  }
+  pointer <- unname(pointer)
+}
+```
+
+**Part 1 example 1:**
+```{r}
+data_in <- import_instructions("day02_example1_1.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 1: `{r} result`**
+
+**Part 1 example 2:**
+```{r}
+data_in <- import_instructions("day02_example1_2.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 2: `{r} result`**
+
+**Part 1 example 3:**
+```{r}
+data_in <- import_instructions("day02_example1_3.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 3: `{r} result`**
+
+**Part 1 example 4:**
+```{r}
+data_in <- import_instructions("day02_example1_4.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 4: `{r} result`**
+
+**Code for Part 1:**
+```{r}
+data_in <- import_instructions("day02.txt")
+setup_data(data_in)
+result <- process_data()
+```
+
+**Answer for Part 1: `{r} "result not displayed"`**
+
+**Code for Part 2 example:**
+
+```{r}
+# Re-arrange the instructions to maximize the distance.
+rearrange_data <- function(data_in) {
+  r_count <- str_count(data_in, "r")
+  o_count <- str_count(data_in, "o")
+  y_count <- str_count(data_in, "y")
+  g_count <- str_count(data_in, "g")
+  b_count <- str_count(data_in, "b")
+  v_count <- str_count(data_in, "v")
+  data_in <- str_c(str_dup("r", r_count), str_dup("v", v_count), str_dup("b", b_count),
+                   str_dup("g", g_count), str_dup("y", y_count), str_dup("o", o_count))
+}
+```
+
+**Part 2 example 1:**
+```{r}
+data_in <- import_instructions("day02_example2_1.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 1: `{r} result`**
+
+**Part 2 example 2:**
+```{r}
+data_in <- import_instructions("day02_example2_2.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 2: `{r} result`**
+
+**Part 2 example 3:**
+```{r}
+data_in <- import_instructions("day02_example2_3.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 3: `{r} result`**
+
+**Part 2 example 4:**
+```{r}
+data_in <- import_instructions("day02_example2_4.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 4: `{r} result`**
+ 
+**Code for Part 2:**
+ 
+```{r}
+data_in <- import_instructions("day02.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+
+**Answer for Part 2: `{r} "result not displayed"`**
 
