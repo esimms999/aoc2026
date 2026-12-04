@@ -12,35 +12,60 @@ import_instructions <- function(input_file) {
   read_lines(here::here("data", input_file))
 }
 
-# Get count of each ID, sort descending by count, keep the
-# three most common ID's and create a numeric version of the ID's. 
-process_data <- function(data_in) {
-  data_in |>
-    count(id, sort = TRUE) |>
-    head(3) |>
-    mutate(id_numeric = as.numeric(id))
+# Determine instruction length and create roygbv string we will travel through. 
+setup_data <- function(data_in) {
+  instruction_length <<- str_length(data_in)
+  roygbv_string <<- str_c("oygbv", str_dup("roygbv",instruction_length))
 }
 
-# Get product of the three largest id numbers
-product <- function(process_data){
-  process_data |>
-    summarise(product = prod(id_numeric)) |>
-    pull(1) |>
-    as.character()
+# Step through  one character of instructions at a time and travel through roygbv string.
+process_data <- function(){
+  pointer <- 0L
+  for (ch in str_split_1(data_in, "")) {
+    strsub <- str_sub(roygbv_string, pointer+1)
+    pointer <- str_locate(strsub, ch)[, "start"] + pointer
+  }
+  pointer <- unname(pointer)
 }
-
-data_in <- import_ids("day01_example.txt")
-biggest_three_count <- process_data(data_in)
-result <- product(biggest_three_count)
 ```
 
-**Answer for Part 1 example: `{r} result`**
+**Part 1 example 1:**
+```{r}
+data_in <- import_instructions("day02_example1_1.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 1: `{r} result`**
+
+**Part 1 example 2:**
+```{r}
+data_in <- import_instructions("day02_example1_2.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 2: `{r} result`**
+
+**Part 1 example 3:**
+```{r}
+data_in <- import_instructions("day02_example1_3.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 3: `{r} result`**
+
+**Part 1 example 4:**
+```{r}
+data_in <- import_instructions("day02_example1_4.txt")
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 1 example 4: `{r} result`**
 
 **Code for Part 1:**
 ```{r}
-data_in <- import_ids("day01.txt")
-biggest_three_count <- process_data(data_in)
-result <- product(biggest_three_count)
+data_in <- import_instructions("day02.txt")
+setup_data(data_in)
+result <- process_data()
 ```
 
 **Answer for Part 1: `{r} "result not displayed"`**
@@ -48,28 +73,62 @@ result <- product(biggest_three_count)
 **Code for Part 2 example:**
 
 ```{r}
-# Get count of each ID, sort descending by count, keep the
-# three least common ID's and create a numeric version of the ID's. 
-process_data <- function(data_in) {
-  data_in |>
-    count(id, sort = TRUE) |>
-    tail(3) |>
-    mutate(id_numeric = as.numeric(id))
+# Re-arrange the instructions to maximize the distance.
+rearrange_data <- function(data_in) {
+  r_count <- str_count(data_in, "r")
+  o_count <- str_count(data_in, "o")
+  y_count <- str_count(data_in, "y")
+  g_count <- str_count(data_in, "g")
+  b_count <- str_count(data_in, "b")
+  v_count <- str_count(data_in, "v")
+  data_in <- str_c(str_dup("r", r_count), str_dup("v", v_count), str_dup("b", b_count),
+                   str_dup("g", g_count), str_dup("y", y_count), str_dup("o", o_count))
 }
-
-data_in <- import_ids("day01_example.txt")
-smallest_three_count <- process_data(data_in)
-result <- product(smallest_three_count)
 ```
 
-**Answer for Part 2 example: `{r} result`**
+**Part 2 example 1:**
+```{r}
+data_in <- import_instructions("day02_example2_1.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 1: `{r} result`**
+
+**Part 2 example 2:**
+```{r}
+data_in <- import_instructions("day02_example2_2.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 2: `{r} result`**
+
+**Part 2 example 3:**
+```{r}
+data_in <- import_instructions("day02_example2_3.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 3: `{r} result`**
+
+**Part 2 example 4:**
+```{r}
+data_in <- import_instructions("day02_example2_4.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
+```
+**Answer for Part 2 example 4: `{r} result`**
  
 **Code for Part 2:**
  
 ```{r}
-data_in <- import_ids("day01.txt")
-smallest_three_count <- process_data(data_in)
-result <- product(smallest_three_count)
+data_in <- import_instructions("day02.txt")
+data_in <- rearrange_data(data_in)
+setup_data(data_in)
+result <- process_data()
 ```
 
 **Answer for Part 2: `{r} "result not displayed"`**
