@@ -29,7 +29,7 @@ build_permutations123 <- function(data_in) {
 data_in <- import_buttons("day05_example.txt")
 perm123 <- build_permutations123(data_in)
 
-**Answer for Part 1 example: `{r} result`**
+**Answer for Part 1 example: `{r} "result"`**
 
 **Code for Part 1:**
 ```{r}
