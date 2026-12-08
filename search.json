@@ -11,7 +11,7 @@
     "href": "daily-challenges.html",
     "title": "Advent of Code 2026: Daily Challenges",
     "section": "",
-    "text": "Day 1\nDay 2\nDay 3\nDay 4\nDay 5\n\n\nDay 6\nDay 7\nDay 8\nDay 9\nDay 10\n\n\nDay 11\nDay 12"
+    "text": "Day 1\nDay 2\nDay 3\n\n\n\n\nDay 4\nDay 5\nDay 6\n\n\n\n\nDay 7\nDay 8\nDay 9\n\n\n\n\nDay 10\nDay 11\nDay 12"
   },
   {
     "objectID": "day10.html",
@@ -88,7 +88,7 @@
     "href": "day08.html",
     "title": "Day08",
     "section": "",
-    "text": "Placeholder for Day08"
+    "text": "Code for Part 1 example:\n\nseed &lt;- \"abcde\"\npassStart &lt;- 60L\npassLength &lt;- 8L\n\nprocess_data &lt;- function(seed, passStart, passLength) {\n  min_length &lt;- passStart + passLength - 1\n  start_col &lt;- 1L\n  end_col &lt;- 1L \n  fullString &lt;- seed\n  repeat {\n    if (str_length(fullString) &gt;= min_length) break\n    fullString &lt;- str_c(fullString,\n    stringi::stri_reverse(str_sub(fullString,start_col, start_col + end_col - 1)))\n    start_col &lt;- start_col + 1\n    end_col &lt;- end_col + 1\n  }\n  \n  result &lt;&lt;- str_sub(fullString, passStart, passStart +passLength - 1)\n}\nprocess_data(seed, passStart, passLength)\n\nAnswer for Part 1 example: dceacbed\nCode for Part 1:\n\nseed &lt;- \"nctkdbwv\"\npassStart &lt;- 1313L\npassLength &lt;- 16L\nprocess_data(seed, passStart, passLength)\n\nAnswer for Part 1: result not displayed\nCode for Part 2 example:\nAnswer for Part 2 example: result\nCode for Part 2:\nAnswer for Part 2: result not displayed"
   },
   {
     "objectID": "day03.html",
