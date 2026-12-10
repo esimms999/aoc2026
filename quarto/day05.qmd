@@ -56,7 +56,7 @@ perm123 <- build_permutations123(data_in)
 # result <- product(smallest_three_count)
 ```
 
-**Answer for Part 2 example: `{r} result`**
+**Answer for Part 2 example: `{r} "result"`**
  
 **Code for Part 2:**
  
