@@ -8,19 +8,28 @@ source(here::here("R.packages.R"))
 **Code for Part 1 example:**
 ```{r}
 # Input instructions 
-import_instructions <- function(input_file) {
-  read_lines(here::here("data", input_file)) |>
-    tibble(name = "original_input)
+process_run <- function(input_file, start_value) {
+  lines <- read_lines(here::here("data", input_file))
+  out_file <- tempfile(fileext = ".R")
+  
+  c(str_c("acc = ", start_value),
+    lines |>
+      str_replace("^(.*?) (if .*)$", "\\2 \\1") |>
+      str_replace("if ", "if (") |>
+      str_replace("^(if .*?) acc = ", "\\1) acc = ")) |>
+    write_lines(out_file)
+  
+  source(out_file)
 }
 
-data_in <- import_instructions("day11_example1.txt")
+process_run("day11_example1.txt", 2026)
 ```
 
-**Answer for Part 1 example: `{r} "result"`**
+**Answer for Part 1 example: `{r} format(acc, scientific = FALSE)`**
 
 **Code for Part 1:**
 ```{r}
-data_in <- import_ids("day11.txt")
+process_run("day11.txt", 2026)
 ```
 
 **Answer for Part 1: `{r} "result not displayed"`**
