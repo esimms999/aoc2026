@@ -102,6 +102,6 @@
     "href": "day11.html",
     "title": "Day11",
     "section": "",
-    "text": "Placeholder for Day11"
+    "text": "Code for Part 1 example:\n\n# Input instructions \nprocess_run &lt;- function(input_file, start_value) {\n  lines &lt;- read_lines(here::here(\"data\", input_file))\n  out_file &lt;- tempfile(fileext = \".R\")\n  \n  c(str_c(\"acc = \", start_value),\n    lines |&gt;\n      str_replace(\"^(.*?) (if .*)$\", \"\\\\2 \\\\1\") |&gt;\n      str_replace(\"if \", \"if (\") |&gt;\n      str_replace(\"^(if .*?) acc = \", \"\\\\1) acc = \")) |&gt;\n    write_lines(out_file)\n  \n  source(out_file)\n}\n\nprocess_run(\"day11_example1.txt\", 2026)\n\nAnswer for Part 1 example: 3545\nCode for Part 1:\n\nprocess_run(\"day11.txt\", 2026)\n\nAnswer for Part 1: result not displayed\nCode for Part 2 example:\nAnswer for Part 2 example: result\nCode for Part 2:\nAnswer for Part 2: result not displayed"
   }
 ]
