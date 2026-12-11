@@ -1,6 +1,52 @@
 ---
 title: "Day11"
 ---
+```{r setup, include=FALSE}
+source(here::here("R.packages.R"))
+```
 
-Placeholder for Day11
+**Code for Part 1 example:**
+```{r}
+# Input instructions 
+process_run <- function(input_file, start_value) {
+  lines <- read_lines(here::here("data", input_file))
+  out_file <- tempfile(fileext = ".R")
+  
+  c(str_c("acc = ", start_value),
+    lines |>
+      str_replace("^(.*?) (if .*)$", "\\2 \\1") |>
+      str_replace("if ", "if (") |>
+      str_replace("^(if .*?) acc = ", "\\1) acc = ")) |>
+    write_lines(out_file)
+  
+  source(out_file)
+}
+
+process_run("day11_example1.txt", 2026)
+```
+
+**Answer for Part 1 example: `{r} format(acc, scientific = FALSE)`**
+
+**Code for Part 1:**
+```{r}
+process_run("day11.txt", 2026)
+```
+
+**Answer for Part 1: `{r} "result not displayed"`**
+
+**Code for Part 2 example:**
+
+```{r}
+
+```
+
+**Answer for Part 2 example: `{r} "result"`**
+ 
+**Code for Part 2:**
+ 
+```{r}
+
+```
+
+**Answer for Part 2: `{r} "result not displayed"`**
 
